@@ -1,0 +1,125 @@
+/* Window */
+.window {
+  position: relative;
+  width: 800px;
+  height: 450px;
+  overflow: hidden;
+  font-family: Segoe UI, sans-serif;
+}
+
+/* Background image */
+.background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+  z-index: 0;
+}
+
+/* Foreground content */
+.content {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Top bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+/* Power button */
+.power-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #e8ac0a;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.power-button img {
+  width: 40px;
+  height: 40px;
+}
+
+/* Main grid */
+.main-grid {
+  display: grid;
+  grid-template-columns: 2fr 2fr 3fr;
+  gap: 10px;
+  height: calc(100% - 50px);
+}
+
+/* GroupBox */
+.group-box {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #999;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.group-box h2 {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+/* Lists */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list li {
+  padding: 4px 0;
+}
+
+/* Info grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  row-gap: 6px;
+  column-gap: 10px;
+}
+
+.info-grid input,
+.info-grid textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.info-grid textarea {
+  resize: none;
+  height: 60px;
+}
+
+/* Buttons */
+.action {
+  height: 30px;
+  border: none;
+  cursor: pointer;
+}
+
+.action.purple {
+  background: #cb77ff;
+}
+
+.action.green {
+  background: #81ff77;
+}
