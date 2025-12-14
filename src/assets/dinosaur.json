@@ -96,18 +96,18 @@
             {
                 "id": 9,
                 "type": "Tyrannosaurus",
-                "name": "Rex",
+                "name": "Spex",
                 "weight": 8000,
                 "speed": 6,
                 "danger": 3
             },
             {
                 "id": 10,
-                "type": "Stegosaurus",
-                "name": "Jacob Andersson",
+                "type": "Triceratops",
+                "name": "Andersson",
                 "weight": 1200,
                 "speed": 8,
-                "danger": 2
+                "danger": 1
             }
         ]
     }
