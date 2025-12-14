@@ -1,12 +1,24 @@
+import { useState } from "react";
 import "./App.css";
+import enclosuresJson from "./assets/dinosaur.json";
+import type { Enclosure, Dinosaur } from "./Classes";
 
 function App() {
+  const [enclosures, setEnclosures] = useState<Enclosure[]>(
+    enclosuresJson as Enclosure[]
+  );
+
+  function getDinosaurs(enclosures: Enclosure[]): Dinosaur[] {
+    return enclosures.flatMap((enclosure) => enclosure.dinosaurs);
+  }
+
+  const dinosaurs: Dinosaur[] = getDinosaurs(enclosures);
+
   return (
     <div className="window">
       <img className="background" src="/images/dino.jpg" alt="Background" />
 
       <div className="content">
-        {/* Top bar */}
         <div className="top-bar">
           <h1>Jurassic Park – Övervakning</h1>
 
@@ -16,50 +28,45 @@ function App() {
           </button>
         </div>
 
-        {/* Main grid */}
         <div className="main-grid">
-          {/* Enclosures */}
           <div className="group-box">
             <h2>Inhägnader</h2>
             <ul className="list">
-              <li>Hage 1</li>
+              {enclosuresJson.map((enclosure) => (
+                <li key={enclosure.id}>{enclosure.name} </li>
+              ))}
             </ul>
           </div>
 
-          {/* Dinosaurs */}
           <div className="group-box">
             <h2>Dinosaurier</h2>
             <ul className="list">
-              <li>T-Rex</li>
+              {dinosaurs.map((dino) => (
+                <li key={dino.id}>{dino.name}</li>
+              ))}
+              <li></li>
             </ul>
           </div>
 
-          {/* Info */}
           <div className="group-box">
             <h2>Information</h2>
 
             <div className="info-grid">
               <label>Namn:</label>
-              <input readOnly value="Rex" />
+              <input />
 
               <label>Typ:</label>
-              <input readOnly value="Tyrannosaurus" />
-
+              <input />
               <label>Vikt (kg):</label>
-              <input readOnly value="8000" />
-
+              <input />
               <label>Hastighet (km/h):</label>
-              <input readOnly value="40" />
-
+              <input />
               <label>Partner:</label>
-              <input readOnly value="Ingen" />
-
+              <input />
               <label>Farlighetsnivå:</label>
-              <input readOnly value="Extrem" />
-
+              <input />
               <label>Läte:</label>
-              <textarea readOnly value="ROOOAAARR!" />
-
+              <input />
               <label>Fixa partner:</label>
               <button className="action purple">Skapa partnerskap</button>
 

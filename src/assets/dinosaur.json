@@ -1,0 +1,114 @@
+[
+    {
+        "id": 1,
+        "name": "Norra Stå",
+        "capacity": 10,
+        "level": 1,
+        "dinosaurs": [
+            {
+                "id": 1,
+                "type": "Tyrannosaurus",
+                "name": "Rex",
+                "weight": 8000,
+                "speed": 6,
+                "danger": 3
+            },
+            {
+                "id": 2,
+                "type": "Stegosaurus",
+                "name": "Jacob Andersson",
+                "weight": 1200,
+                "speed": 8,
+                "danger": 2
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "name": "Sodra Länken",
+        "capacity": 12,
+        "level": 1,
+        "dinosaurs": [
+            {
+                "id": 3,
+                "type": "Tyrannosaurus",
+                "name": "Kreeka",
+                "weight": 8000,
+                "speed": 7,
+                "danger": 3
+            },
+            {
+                "id": 4,
+                "type": "Triceratops",
+                "name": "Rune",
+                "weight": 12200,
+                "speed": 4,
+                "danger": 1
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "name": "Östra Station",
+        "capacity": 8,
+        "level": 2,
+        "dinosaurs": [
+            {
+                "id": 5,
+                "type": "Tyrannosaurus",
+                "name": "Sune",
+                "weight": 8000,
+                "speed": 6,
+                "danger": 3
+            },
+            {
+                "id": 6,
+                "type": "Stegosaurus",
+                "name": "Loke 2",
+                "weight": 5200,
+                "speed": 11,
+                "danger": 2
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "name": "VästermalmsGallerian",
+        "capacity": 10,
+        "level": 3,
+        "dinosaurs": [
+            {
+                "id": 7,
+                "type": "Tyrannosaurus",
+                "name": "Hex",
+                "weight": 8000,
+                "speed": 6,
+                "danger": 3
+            },
+            {
+                "id": 8,
+                "type": "Stegosaurus",
+                "name": "Anders 12",
+                "weight": 7400,
+                "speed": 9,
+                "danger": 2
+            },
+            {
+                "id": 9,
+                "type": "Tyrannosaurus",
+                "name": "Rex",
+                "weight": 8000,
+                "speed": 6,
+                "danger": 3
+            },
+            {
+                "id": 10,
+                "type": "Stegosaurus",
+                "name": "Jacob Andersson",
+                "weight": 1200,
+                "speed": 8,
+                "danger": 2
+            }
+        ]
+    }
+]
