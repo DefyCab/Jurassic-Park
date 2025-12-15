@@ -32,17 +32,17 @@ function App() {
           </button>
         </div>
 
-        <div className="main-grid">
-          <div className="group-box">
+        <section className="main-grid">
+          <article className="group-box">
             <h2>Inhägnader</h2>
             <ul className="list">
               {enclosuresJson.map((enclosure) => (
                 <li key={enclosure.id}>{enclosure.name} </li>
               ))}
             </ul>
-          </div>
+          </article>
 
-          <div className="group-box">
+          <article className="group-box">
             <h2>Dinosaurier</h2>
             <ul className="list">
               {dinosaurs.map((dino) => (
@@ -52,9 +52,9 @@ function App() {
               ))}
               <li></li>
             </ul>
-          </div>
+          </article>
 
-          <div className="group-box">
+          <article className="group-box">
             <h2>Information</h2>
 
             <div className="info-grid">
@@ -94,8 +94,8 @@ function App() {
               <label>Visa vilddjur:</label>
               <button className="action green">Visa vildjur</button>
             </div>
-          </div>
-        </div>
+          </article>
+        </section>
       </div>
     </div>
   );
