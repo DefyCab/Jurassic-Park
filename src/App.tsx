@@ -4,9 +4,13 @@ import enclosuresJson from "./assets/dinosaur.json";
 import type { Enclosure, Dinosaur } from "./Classes";
 
 function App() {
+  // Todo: Lägga till värden via input fields
+  // Byta ut json mot databas.
+
   const [enclosures, setEnclosures] = useState<Enclosure[]>(
     enclosuresJson as Enclosure[]
   );
+  const [selectedDino, setSelectedDino] = useState<Dinosaur | null>(null);
 
   function getDinosaurs(enclosures: Enclosure[]): Dinosaur[] {
     return enclosures.flatMap((enclosure) => enclosure.dinosaurs);
@@ -42,7 +46,9 @@ function App() {
             <h2>Dinosaurier</h2>
             <ul className="list">
               {dinosaurs.map((dino) => (
-                <li key={dino.id}>{dino.name}</li>
+                <li key={dino.id} onClick={() => setSelectedDino(dino)}>
+                  {dino.name}
+                </li>
               ))}
               <li></li>
             </ul>
@@ -53,18 +59,33 @@ function App() {
 
             <div className="info-grid">
               <label>Namn:</label>
-              <input />
-
+              {/* ?? betyder att om selectDino är null eller undefined visas "" Readonly går ej att ändra av användaren */}
+              <input value={selectedDino?.name ?? ""} readOnly />
               <label>Typ:</label>
-              <input />
+              <input value={selectedDino?.type ?? ""} readOnly />
               <label>Vikt (kg):</label>
-              <input />
+              <input value={selectedDino?.weight ?? ""} readOnly />
               <label>Hastighet (km/h):</label>
-              <input />
+              <input value={selectedDino?.speed ?? ""} readOnly />
               <label>Partner:</label>
               <input />
               <label>Farlighetsnivå:</label>
-              <input />
+              <input
+                style={{
+                  backgroundColor:
+                    selectedDino?.danger === 2
+                      ? "yellow"
+                      : selectedDino?.danger === 3
+                      ? "red"
+                      : selectedDino?.danger === 1
+                      ? "green"
+                      : //fallback value if ie "else"
+                        "white",
+                  color: selectedDino?.danger === 2 ? "black" : "white",
+                }}
+                value={selectedDino?.danger ?? ""}
+                readOnly
+              />
               <label>Läte:</label>
               <input />
               <label>Fixa partner:</label>
