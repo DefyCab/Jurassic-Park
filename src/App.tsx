@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import enclosuresJson from "./assets/dinosaur.json";
-import type { Enclosure, Dinosaur } from "./Classes";
+import type { Enclosure, Dinosaur } from "./Type";
 
 function App() {
   // Todo: Lägga till värden via input fields
