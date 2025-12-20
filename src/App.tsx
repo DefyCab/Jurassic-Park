@@ -11,16 +11,21 @@ function App() {
     enclosuresJson as Enclosure[]
   );
   const [selectedDino, setSelectedDino] = useState<Dinosaur | null>(null);
+  const [selectedEnclosure, setSelectedEnclosure] = useState<Enclosure | null>(
+    null
+  );
 
   function getDinosaurs(enclosures: Enclosure[]): Dinosaur[] {
     return enclosures.flatMap((enclosure) => enclosure.dinosaurs);
   }
 
-  const dinosaurs: Dinosaur[] = getDinosaurs(enclosures);
+  const dinosaurs: Dinosaur[] = selectedEnclosure
+    ? selectedEnclosure.dinosaurs
+    : getDinosaurs(enclosures);
 
   return (
     <div className="window">
-      <img className="background" src="/images/dino.jpg" alt="Background" />
+      <img className="background" src="images/dino.jpg" alt="Background" />
 
       <div className="content">
         <div className="top-bar">
@@ -36,14 +41,29 @@ function App() {
           <article className="group-box">
             <h2>Inhägnader</h2>
             <ul className="list">
-              {enclosuresJson.map((enclosure) => (
-                <li key={enclosure.id}>{enclosure.name} </li>
+              {enclosures.map((enclosure) => (
+                <li
+                  key={enclosure.id}
+                  onClick={() => setSelectedEnclosure(enclosure)}
+                >
+                  {enclosure.name}
+                </li>
               ))}
             </ul>
           </article>
 
           <article className="group-box">
-            <h2>Dinosaurier</h2>
+            <h2
+              className="h2-button"
+              role="button"
+              onClick={() => {
+                setSelectedEnclosure(null);
+                setSelectedDino(null);
+                // getDinosaurs(enclosures);
+              }}
+            >
+              Dinosaurier
+            </h2>
             <ul className="list">
               {dinosaurs.map((dino) => (
                 <li key={dino.id} onClick={() => setSelectedDino(dino)}>
